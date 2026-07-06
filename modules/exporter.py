@@ -89,7 +89,7 @@ def generate_proposal_docx(rfp_ref, matched_items, output_path="proposal_respons
             matched_sku = "No Compliant Match"
             cert_match = "N/A"
             
-        qty = f"{item['quantity']:,}"
+        qty = f"{item.get('quantity', 0):,}"
         
         pricing = item.get('pricing', {})
         unit_price = f"${pricing.get('final_unit_price', 0.0):.2f}"
@@ -119,8 +119,8 @@ def generate_proposal_docx(rfp_ref, matched_items, output_path="proposal_respons
         p_desc = doc.add_paragraph()
         p_desc.add_run(f"• Line Item {item['line_item']} ({product_info['name']}): ").bold = True
         p_desc.add_run(
-            f"Required shelf life was {item['shelf_life_months']} months; Offered shelf life is {product_info['shelf_life_months']} months. "
-            f"Specifications met: {product_info['specification_summary']}"
+            f"Required shelf life was {item.get('shelf_life_months', 'N/A')} months; Offered shelf life is {product_info.get('shelf_life_months', 'N/A')} months. "
+            f"Specifications met: {product_info.get('specification_summary', 'N/A')}"
         )
         
     doc.add_paragraph() # Spacing

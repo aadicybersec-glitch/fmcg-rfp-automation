@@ -348,6 +348,8 @@ with tab_pricing:
                     "line_item": item["line_item"],
                     "name_raw": item["name_raw"],
                     "quantity": item["quantity"],
+                    "shelf_life_months": item["shelf_life_months"],
+                    "certifications": item["certifications"],
                     "product": prod,
                     "pricing": pricing
                 })
